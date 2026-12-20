@@ -68,3 +68,16 @@ GitHub hosts the code. Search runs on your CPU and the browser receives thumbnai
 - **Slow first scan** — The CPU reads every new image. Later scans reuse saved vectors.
 - **Damaged index** — Stop Streamlit, move library.sqlite aside and rerun `python library.py`.
 - **Port busy** — Run `python -m streamlit run app.py --server.port 8502` and open http://127.0.0.1:8502.
+
+## Reproduce the search test
+
+Run `python test_search.py` after setup. It creates four simple drawings in a temporary folder with numeric filenames. It exercises Streamlit's Re-index and search controls and checks the top result path. All four queries ranked the intended drawing first in a local CPU run.
+
+| Query | First result | Similarity | Runner-up |
+|---|---|---:|---:|
+| sunset on the beach | 03.png · beach sunset | 0.284 | 0.167 |
+| a green pine tree | 04.webp · pine tree | 0.301 | 0.247 |
+| blue square | 02.jpeg · blue square | 0.314 | 0.248 |
+| red circle | 01.JPG · red circle | 0.298 | 0.231 |
+
+The test also checks unchanged, changed, added, removed and unreadable files and the 12-result cap. These are smoke tests on drawings. Real library accuracy will vary.
