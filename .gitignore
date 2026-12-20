@@ -1,0 +1,9 @@
+.venv/
+.model/
+__pycache__/
+*.sqlite*
+.DS_Store
+/photos/*
+!/photos/README.md
+.env*
+.streamlit/secrets.toml
